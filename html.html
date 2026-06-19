@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات عيادة د. بيشوي ثروت نصيف</title>
+    <!-- خط Tajawal من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --primary-color: #0f4c81;
+            --secondary-color: #17a2b8;
+            --accent-color: #d4af37;
+            --text-dark: #2d3748;
+            --text-light: #f7fafc;
+        }
+
+        body {
+            background-color: #f4f7f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .phone-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+        }
+
+        h1.page-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        p.page-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .services-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .service-item {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            overflow: hidden;
+            border: 1px solid #e1e8ed;
+        }
+
+        .service-btn {
+            width: 100%;
+            background: #ffffff;
+            border: none;
+            outline: none;
+            padding: 18px 25px;
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-btn::after {
+            content: '▼';
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        /* عندما تكون الخدمة نشطة */
+        .service-item.active .service-btn {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .service-item.active .service-btn::after {
+            content: '▲';
+            color: var(--accent-color);
+        }
+
+        /* محتوى الخدمة المخفي وعرضه عند إضافة كلاس active */
+        .service-content {
+            display: none;
+            background: #ffffff;
+        }
+
+        .service-item.active .service-content {
+            display: block;
+        }
+
+        .content-body {
+            padding: 25px;
+            border-top: 2px solid #f0f4f8;
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+
+        .content-body h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .content-body h5 {
+            color: var(--secondary-color);
+            margin: 15px 0 8px 0;
+            font-size: 1.15rem;
+        }
+
+        .content-body p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .content-body ul {
+            list-style: none;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .content-body ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-right: 15px;
+        }
+
+        .content-body ul li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 25px 0;
+        }
+
+        .why-us h4 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .why-us-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .why-us-item .check-icon {
+            color: #28a745;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 50;
+        }
+
+        .credits {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            footer {
+                position: relative;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية</a>
+            <a href="tel:01226150375" class="phone-btn">📞 اضغط هنا للتواصل 012 26150375</a>
+        </div>
+        
+        <h1 class="page-title">خدمات العيادة المتميزة</h1>
+        <p class="page-subtitle">اضغط على أي خدمة لاستكشاف التفاصيل والمميزات المتاحة</p>
+
+        <div class="services-menu">
+
+            <!-- الخدمة 1 -->
+            <div class="service-item">
+                <button class="service-btn">تنظيف وتلميع الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>تنظيف وتلميع الأسنان</h3>
+                        <p>نقدم خدمة تنظيف وتلميع الأسنان لإزالة الجير والبلاك المتراكم والحفاظ على صحة الأسنان واللثة.</p>
+                        <h5>فوائد الخدمة:</h5>
+                        <ul>
+                            <li>إزالة الجير والترسبات.</li>
+                            <li>تقليل رائحة الفم غير المرغوبة.</li>
+                            <li>الحفاظ على صحة اللثة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 2 -->
+            <div class="service-item">
+                <button class="service-btn">حشو الأسنان الطبيعي والعادي</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>حشو الأسنان التجميلي والعادي</h3>
+                        <p>نقدم خدمات حشو الأسنان لعلاج التسوس وإصلاح الأسنان المتضررة واستعادة شكلها ووظيفتها الطبيعية.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>علاج التسوس ومنع انتشاره.</li>
+                            <li>استعادة شكل ووظيفة السن.</li>
+                            <li>مواد عالية الجودة وآمنة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 3 -->
+            <div class="service-item">
+                <button class="service-btn">علاج عصب الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>علاج عصب الأسنان</h3>
+                        <p>نقدم خدمات علاج عصب الأسنان للحفاظ على الأسنان المصابة بالتهاب أو تلف في العصب، مما يساعد على تخفيف الألم.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>التخلص من آلان والتهابات العصب.</li>
+                            <li>الحفاظ على السن الطبيعي قدر الإمكان.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 4 -->
+            <div class="service-item">
+                <button class="service-btn">خلع الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>خلع الأسنان</h3>
+                        <p>نقدم خدمة خلع الأسنان بأمان ودقة عالية في الحالات التي لا يمكن علاجها أو الحفاظ على السن فيها.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>إجراء سريع وآمن تحت إشراف طبي.</li>
+                            <li>تقليل خطر انتشار العدوى.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 5 -->
+            <div class="service-item">
+                <button class="service-btn">زراعة الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>زراعة الأسنان</h3>
+                        <p>نقدم خدمة زراعة الأسنان كحل حديث وفعال لتعويض الأسنان المفقودة واستعادة الابتسامة.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>تعويض الأسنان المفقودة بشكل دائم.</li>
+                            <li>استعادة القدرة على المضغ بشكل مريح.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 6 -->
+            <div class="service-item">
+                <button class="service-btn">تركيب التيجان والجسور</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>تركيب التيجان والجسور</h3>
+                        <p>نقدم خدمة تركيب التيجان والجسور لتعويض الأسنان التالفة أو المفقودة واستعادة الوظيفة الكاملة.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>حماية الأسنان الضعيفة من الكسر.</li>
+                            <li>استخدام مواد عالية الجودة تشبه الأسنان الطبيعية.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 7 -->
+            <div class="service-item">
+                <button class="service-btn">تقويم الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>تقويم الأسنان</h3>
+                        <p>نقدم خدمة تقويم الأسنان لتصحيح ترتيب الأسنان والفكين وتحسين شكل الابتسامة.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>تصحيح مشاكل الإطباق بين الفكين.</li>
+                            <li>تحسين المظهر العام للأسنان.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 8 -->
+            <div class="service-item">
+                <button class="service-btn">تبييض الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>تبييض الأسنان</h3>
+                        <p>نقدم خدمة تبييض الأسنان لإزالة التصبغات وتفتيح لون الأسنان للحصول على ابتسامة مشرقة.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>إزالة التصبغات الناتجة عن القهوة والتدخين.</li>
+                            <li>إجراء آمن تماماً تحت إشراف طبي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 9 -->
+            <div class="service-item">
+                <button class="service-btn">علاج أمراض اللثة</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>علاج أمراض اللثة</h3>
+                        <p>نقدم خدمة علاج أمراض اللثة التي تشمل الالتهابات والنزيف وتراجع اللثة للحفاظ على الأسنان.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>علاج التهاب ونزيف اللثة.</li>
+                            <li>تقليل رائحة الفم غير المرغوبة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 10 -->
+            <div class="service-item">
+                <button class="service-btn">علاج حساسية الأسنان</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>علاج حساسية الأسنان</h3>
+                        <p>نقدم خدمة علاج حساسية الأسنان للتخفيف من الألم والانزعاج عند تناول المشروبات الباردة أو الساخنة.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>تقليل الألم الناتج عن الحساسية بشكل فعال.</li>
+                            <li>تقوية طبقة المينا لحماية السن.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخدمة 11 -->
+            <div class="service-item">
+                <button class="service-btn">فحص وتشخيص الأسنان بالأشعة</button>
+                <div class="service-content">
+                    <div class="content-body">
+                        <h3>فحص وتشخيص الأسنان بالأشعة</h3>
+                        <p>نقدم خدمة الفحص والتشخيص باستخدام الأشعة السينية لتحديد حالة الأسنان بدقة واكتشاف المشاكل الباطنية.</p>
+                        <h5>مميزات الخدمة:</h5>
+                        <ul>
+                            <li>تشخيص دقيق لمشاكل الأسنان غير المرئية.</li>
+                            <li>المساعدة في وضع خطة علاج مناسبة وصحيحة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <p>جميع الحقوق محفوظة © عيادة الدكتور بيشوي ثروت نصيف - 2026</p>
+            <p class="credits">By old wolf التابعة لجورج عماد رمزي</p>
+        </div>
+    </footer>
+
+    <!-- جافاسكريبت فائق البساطة ومستحيل يعلق -->
+    <script>
+        document.querySelectorAll('.service-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const currentItem = button.parentElement;
+                
+                // إغلاق أي عناصر أخرى مفتوحة
+                document.querySelectorAll('.service-item').forEach(item => {
+                    if (item !== currentItem) {
+                        item.classList.remove('active');
+                    }
+                });
+
+                // فتح أو إغلاق العنصر الحالي
+                currentItem.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

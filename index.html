@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة الدكتور بيشوي ثروت نصيف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           تنسيقات CSS الأساسية والألوان
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --primary-color: #0f4c81;     /* أزرق طبي راقٍ وثقة */
+            --secondary-color: #17a2b8;   /* أزرق مائي حيوي ونظيف */
+            --accent-color: #d4af37;      /* لمسة ذهبية خفيفة تعبر عن التجميل */
+            --text-dark: #2d3748;
+            --text-light: #f7fafc;
+            --background-gray: #f8f9fa;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 80px; /* مساحة للفوتر */
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* الشريط العلوي (Header) */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        nav ul li a.cta-nav {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: background 0.3s ease;
+        }
+
+        nav ul li a.cta-nav:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* القسم الرئيسي للموقع (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            padding: 80px 0;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #5a6a85;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            border: 5px solid white;
+            /* في حالة لم تكن الصورة الحقيقية موجودة، سيظهر لون رمادي */
+            background-color: #e2e8f0; 
+        }
+
+        /* قسم الخدمات المميزة */
+        .services {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .service-card {
+            flex: 1;
+            background-color: var(--background-gray);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            background-color: #fff;
+            border: 1px solid #e6f2ff;
+        }
+
+        .service-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        /* أسفل الموقع (Footer) */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 50;
+        }
+
+        .credits {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* شاشات الهواتف والأجهزة اللوحية */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .services-grid {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 10px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            footer {
+                position: relative;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h2>د. بيشوي ثروت نصيف</h2>
+                <p>موقع عياده الدكتور بيشوي ثروت نصيف لتجميل والرعاية با الاسنان</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="html.html" class="cta-nav">احجز الآن</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <h1>ابتسامة مشرقة.. تبدأ من رعاية متميزة</h1>
+                <p>نحن هنا لنمنحك الابتسامة التي تحلم بها بأحدث التقنيات العالمية في تجميل وزراعة الأسنان، وبأعلى معايير الرعاية والراحة الإنسانية.</p>
+                <a href="html.html" class="btn-primary">استكشف خدماتنا واحجز موعدك</a>
+            </div>
+            <div class="hero-image">
+                <img src="imar.jpeg" alt="د. بيشوي ثروت نصيف">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h3 class="section-title">لماذا تختار عيادتنا؟</h3>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">✨</div>
+                    <h4>تجميل الأسنان</h4>
+                    <p>ابتسامة هوليود، تبييض الأسنان بالليزر، والفينير بأعلى جودة وخبرة.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🦷</div>
+                    <h4>رعاية الأسنان</h4>
+                    <p>علاج الجذور الحشي، الحشوات التجميلية، وتنظيف الأسنان واللثة دورياً.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">💎</div>
+                    <h4>أحدث التقنيات</h4>
+                    <p>أجهزة متطورة تضمن لك تشخيصاً دقيقاً وعلاجاً سريعاً وبأقل ألم ممكن.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة © عيادة الدكتور بيشوي ثروت نصيف - 2026</p>
+            <p class="credits">By old wolf التابعة لجورج عماد رمزي</p>
+        </div>
+    </footer>
+
+</body>
+</html>
